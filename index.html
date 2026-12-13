@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SmartSplit PDF - Automatically detect and split PDF documents.">
+  <title>SmartSplit PDF</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+
+<body>
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">S</span>
+    SmartSplit<span class="brand-light">PDF</span>
+  </a>
+  <span class="top-note">One PDF in. Organized files out.</span>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="eyebrow">SMART PDF ORGANISATION</div>
+    <h1>Let your PDF tell us<br><span>where to split.</span></h1>
+    <p>Upload a combined PDF. SmartSplit analyzes the pages, detects document boundaries and prepares separate files automatically.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading">
+      <div>
+        <h2>1. Upload your PDF</h2>
+        <p>Choose one PDF containing multiple documents.</p>
+      </div>
+      <span class="step">01</span>
+    </div>
+
+    <label class="dropzone" id="dropzone" for="pdfFile">
+      <span class="upload-icon">↑</span>
+      <strong>Choose a PDF or drag it here</strong>
+      <span class="muted">PDF files only · Processed in your browser</span>
+      <input type="file" id="pdfFile" accept="application/pdf,.pdf">
+    </label>
+
+    <div id="fileInfo" class="file-info hidden"></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading">
+      <div>
+        <h2>2. Detection settings</h2>
+        <p>Let SmartSplit determine where each document begins and ends.</p>
+      </div>
+      <span class="step">02</span>
+    </div>
+
+    <div class="field">
+      <label for="splitMode">What should SmartSplit separate?</label>
+      <select id="splitMode">
+        <option value="documents">Individual documents</option>
+        <option value="people">Documents by person / employee</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="identityLabel">Optional identification field</label>
+      <input id="identityLabel" type="text"
+        placeholder="e.g. Employee name, Customer name">
+    </div>
+
+    <label class="check-row">
+      <input type="checkbox" id="useOcr" checked>
+      <span>
+        <strong>Use OCR for scanned pages</strong>
+        <small>Reads scanned documents without selectable text.</small>
+      </span>
+    </label>
+
+    <button id="scanBtn" class="primary-button" disabled>
+      Analyse and detect documents →
+    </button>
+
+    <div id="status" class="status">Choose a PDF to begin.</div>
+
+    <div class="progress-track hidden" id="progressTrack">
+      <div id="progressBar"></div>
+    </div>
+  </section>
+
+  <section class="panel results-panel hidden" id="resultsPanel">
+    <div class="section-heading">
+      <div>
+        <h2>3. Review detected documents</h2>
+        <p>Review the page ranges and edit the filenames before downloading.</p>
+      </div>
+      <span class="step">03</span>
+    </div>
+
+    <div id="resultsSummary" class="results-summary"></div>
+    <div id="reviewNotice" class="review-notice"></div>
+    <div id="groupsList" class="groups-list"></div>
+
+    <div class="result-actions">
+      <button id="downloadZipBtn" class="primary-button">
+        Download all as ZIP ↓
+      </button>
+      <button id="rescanBtn" class="secondary-button">
+        Start over
+      </button>
+    </div>
+  </section>
+
+  <section class="privacy-note">
+    🔒
+    <p>
+      <strong>Your files stay in your browser.</strong>
+      PDF processing happens locally. External CDNs supply the libraries.
+      OCR may download language data.
+    </p>
+  </section>
+
+</main>
+
+<footer>SmartSplit PDF · Automatic PDF Organisation</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
